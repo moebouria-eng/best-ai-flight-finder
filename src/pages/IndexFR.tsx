@@ -5,11 +5,12 @@ import { Badge } from "@/components/ui/badge";
 import { FlightDealCard } from "@/components/FlightDealCard";
 import { AlertSubscription } from "@/components/AlertSubscription";
 import { StatsSection } from "@/components/StatsSection";
+import { LanguageSelector } from "@/components/LanguageSelector";
 import { FlightDealsService, type FlightDeal } from "@/services/flightDealsService";
 import { Search, Filter, Plane, Star, Zap } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 
-const Index = () => {
+const IndexFR = () => {
   const { toast } = useToast();
   const [deals, setDeals] = useState<FlightDeal[]>([]);
   const [loading, setLoading] = useState(true);
@@ -58,11 +59,12 @@ const Index = () => {
                 <Plane className="h-6 w-6 text-primary-foreground" />
               </div>
               <div>
-                <h1 className="text-xl font-bold">Best AI Flight Finder</h1>
+                <h1 className="text-xl font-bold">Meilleurs Vols à Rabais</h1>
                 <p className="text-sm text-muted-foreground">Aubaines de vols exceptionnelles</p>
               </div>
             </div>
             <div className="flex items-center gap-4">
+              <LanguageSelector />
               <Badge variant="outline" className="bg-success/10 text-success border-success/20">
                 <Zap className="h-3 w-3 mr-1" />
                 {deals.length} aubaines actives
@@ -220,4 +222,4 @@ const Index = () => {
   );
 };
 
-export default Index;
+export default IndexFR;
