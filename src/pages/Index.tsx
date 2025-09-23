@@ -58,7 +58,7 @@ const Index = () => {
                 <Plane className="h-6 w-6 text-primary-foreground" />
               </div>
               <div>
-                <h1 className="text-xl font-bold">Les Vols d'Alexi</h1>
+                <h1 className="text-xl font-bold">Best AI Flight Finder</h1>
                 <p className="text-sm text-muted-foreground">Aubaines de vols exceptionnelles</p>
               </div>
             </div>
