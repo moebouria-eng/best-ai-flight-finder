@@ -73,7 +73,15 @@ export class FlightDealsService {
     
     // Filter out expired deals
     const now = new Date();
-    return this.deals.filter(deal => new Date(deal.expiresAt) > now);
+    const activeDeals = this.deals.filter(deal => new Date(deal.expiresAt) > now);
+    
+    // Regenerate deals if all expired
+    if (activeDeals.length === 0) {
+      this.deals = generateMockDeals();
+      return this.deals;
+    }
+    
+    return activeDeals;
   }
 
   static async getDealsByDiscount(minDiscount: number): Promise<FlightDeal[]> {
